@@ -11,13 +11,15 @@ connectDB();
 
 const app = express();
 
-// Middleware
+// CORS configuration
 app.use(
   cors({
-    origin: "https://trustbridge-frontend.onrender.com",
+    origin: "http://localhost:5173",
     credentials: true
   })
 );
+
+// Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
@@ -50,7 +52,10 @@ app.get('/', (req, res) => {
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  res.status(500).json({ message: 'Something went wrong!', error: err.message });
+  res.status(500).json({
+    message: 'Something went wrong!',
+    error: err.message
+  });
 });
 
 const PORT = process.env.PORT || 5000;
